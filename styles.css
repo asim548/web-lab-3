@@ -1,0 +1,686 @@
+/* ==========================================================================
+   LAB 3 - SINGLE CSS FILE (22i-2679)
+   All task styles in one file. Each section is labeled by task.
+
+   CONTENTS:
+   - Global reset
+   - INDEX PAGE    → index.html (task navigation)
+   - TASK 1        → Task1_22i2679.html (Profile Card – Box Model)
+   - TASK 2        → Task2_22i2679.html (CSS Grid Layout)
+   - TASK 3        → Task3_22i_2679.html (Flexbox Layout)
+   - TASK 4        → Task4_22i2679.html (CSS Positioning)
+   - TASK 5        → Task5_22i2679.html (CSS Floats)
+   - TASK 6        → Task6_22i_2679.html (Integrated Layout – Student Portal)
+   ========================================================================== */
+
+/* ---------- Global reset (applies to all pages) ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ========== INDEX PAGE – Task navigation (index.html) ========== */
+body.index {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  color: #fff;
+}
+
+body.index .container {
+  width: 100%;
+  max-width: 560px;
+  padding: 40px 24px;
+}
+
+body.index .header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+body.index .header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
+}
+
+body.index .subtitle {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+body.index .task-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+}
+
+body.index .task-btn {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  padding: 16px 24px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 1rem;
+  color: #fff;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+body.index .task-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  filter: brightness(1.1);
+}
+
+body.index .task-1 { background-color: #2ecc71; }
+body.index .task-2 { background-color: #3498db; }
+body.index .task-3 { background-color: #9b59b6; }
+body.index .task-4 { background-color: #e74c3c; }
+body.index .task-5 { background-color: #f39c12; }
+body.index .task-6 { background-color: #1abc9c; }
+
+body.index .task-1:hover { box-shadow: 0 8px 24px rgba(46, 204, 113, 0.4); }
+body.index .task-2:hover { box-shadow: 0 8px 24px rgba(52, 152, 219, 0.4); }
+body.index .task-3:hover { box-shadow: 0 8px 24px rgba(155, 89, 182, 0.4); }
+body.index .task-4:hover { box-shadow: 0 8px 24px rgba(231, 76, 60, 0.4); }
+body.index .task-5:hover { box-shadow: 0 8px 24px rgba(243, 156, 18, 0.4); }
+body.index .task-6:hover { box-shadow: 0 8px 24px rgba(26, 188, 156, 0.4); }
+
+/* ========== TASK 1 – Profile Card (Task1_22i2679.html) ==========
+   Box Model & Basic Styling – card, circular image, name, designation, role, button */
+body.task1 {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f0f0f0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body.task1 .profile-card {
+  width: 320px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 32px 24px;
+  margin: 24px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+body.task1 .profile-image-wrapper {
+  margin: 0 auto 20px;
+  width: 120px;
+  height: 120px;
+}
+
+body.task1 .profile-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid #2ecc71;
+  display: block;
+}
+
+body.task1 .name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #333333;
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+
+body.task1 .designation {
+  font-size: 1rem;
+  color: #666666;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+body.task1 .role {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #2ecc71;
+  margin-bottom: 20px;
+}
+
+body.task1 .view-profile-btn {
+  display: inline-block;
+  padding: 12px 28px;
+  background-color: #2ecc71;
+  color: #ffffff;
+  border: none;
+  border-radius: 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.task1 .view-profile-btn:hover {
+  background-color: #27ae60;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(46, 204, 113, 0.4);
+}
+
+body.task1 .view-profile-btn:active {
+  transform: translateY(0);
+}
+
+/* ========== TASK 2 – Layout Using CSS Grid (Task2_22i2679.html) ==========
+   Dashboard: Header, Sidebar, Main content, Footer – grid-template-columns/rows */
+body.task2 {
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body.task2 .grid-container {
+  display: grid;
+  min-height: 100vh;
+  grid-template-columns: 1fr 4fr;
+  grid-template-rows: auto 1fr auto;
+  gap: 2px;
+  background-color: #fff;
+}
+
+body.task2 .header {
+  grid-column: 1 / -1;
+  background-color: #b3d9ff;
+  padding: 16px 20px;
+  font-weight: 600;
+  color: #333;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+body.task2 .sidebar {
+  background-color: #ffcccc;
+  padding: 16px 20px;
+  font-weight: 600;
+  color: #333;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+body.task2 .main-content {
+  background-color: #ccffcc;
+  padding: 16px 20px;
+  font-weight: 600;
+  color: #333;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+body.task2 .footer {
+  grid-column: 1 / -1;
+  background-color: #a9a9a9;
+  padding: 16px 20px;
+  font-weight: 600;
+  color: #333;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+/* ========== TASK 3 – Layout Using CSS Flexbox (Task3_22i_2679.html) ==========
+   Nav bar + content section with cards – display: flex, justify-content, align-items, gap */
+body.task3 {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+body.task3 .navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 24px;
+  background-color: #2c3e50;
+  color: #fff;
+  flex-wrap: wrap;
+}
+
+body.task3 .nav-brand {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+body.task3 .nav-links {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+  flex-wrap: wrap;
+}
+
+body.task3 .nav-links a {
+  color: #ecf0f1;
+  text-decoration: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+body.task3 .nav-links a:hover {
+  background-color: #3498db;
+  color: #fff;
+}
+
+body.task3 .content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+body.task3 .section-title {
+  margin-bottom: 24px;
+  color: #2c3e50;
+  font-size: 1.75rem;
+}
+
+body.task3 .cards {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+body.task3 .card {
+  flex: 1 1 280px;
+  max-width: 360px;
+  background-color: #fff;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.task3 .card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+body.task3 .card h3 {
+  color: #2c3e50;
+  margin-bottom: 12px;
+  font-size: 1.25rem;
+}
+
+body.task3 .card p {
+  color: #666;
+  line-height: 1.5;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 768px) {
+  body.task3 .navbar { justify-content: center; }
+  body.task3 .nav-links { justify-content: center; }
+  body.task3 .cards { justify-content: center; }
+  body.task3 .card { flex: 1 1 100%; max-width: 100%; }
+}
+
+@media (max-width: 480px) {
+  body.task3 .navbar { flex-direction: column; align-items: stretch; }
+  body.task3 .nav-links { justify-content: center; }
+}
+
+/* ========== TASK 4 – Layout Using CSS Positioning (Task4_22i2679.html) ==========
+   Sticky nav, relative/absolute container & badges, fixed “Back to top” button */
+body.task4 {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f8f9fa;
+  padding-bottom: 80px;
+}
+
+body.task4 .navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 24px;
+  background-color: #1a1a2e;
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  flex-wrap: wrap;
+}
+
+body.task4 .nav-brand {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+body.task4 .nav-links {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+}
+
+body.task4 .nav-links a {
+  color: #eee;
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+body.task4 .nav-links a:hover {
+  background-color: #16213e;
+}
+
+body.task4 .page-content {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+body.task4 .relative-container {
+  position: relative;
+  background-color: #fff;
+  padding: 28px 24px;
+  margin-bottom: 24px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  padding-top: 48px;
+}
+
+body.task4 .relative-container h2 {
+  color: #1a1a2e;
+  margin-bottom: 12px;
+  font-size: 1.35rem;
+}
+
+body.task4 .relative-container p {
+  color: #555;
+  line-height: 1.6;
+}
+
+body.task4 .relative-container code {
+  background: #f0f0f0;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+body.task4 .absolute-badge {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  background-color: #e94560;
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+body.task4 .absolute-badge.bottom-left {
+  top: auto;
+  right: auto;
+  bottom: 12px;
+  left: 16px;
+  background-color: #0f3460;
+}
+
+body.task4 section h2 {
+  color: #1a1a2e;
+  margin-bottom: 12px;
+}
+
+body.task4 section p {
+  color: #555;
+  line-height: 1.6;
+}
+
+body.task4 .scroll-spacer {
+  height: 400px;
+  background: linear-gradient(to bottom, #f0f0f0, #e0e0e0);
+  border-radius: 8px;
+  margin-top: 20px;
+}
+
+body.task4 .fixed-button {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background-color: #1a1a2e;
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  z-index: 99;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+body.task4 .fixed-button:hover {
+  background-color: #16213e;
+  transform: scale(1.05);
+}
+
+/* ========== TASK 5 – Layout Using CSS Floats (Task5_22i2679.html) ==========
+   Two-column layout (60% left, 40% right), float, clear */
+body.task5 {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #e8e8e8;
+  padding: 24px;
+}
+
+body.task5 .page-wrapper {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+body.task5 .left-section {
+  float: left;
+  width: 60%;
+  padding-right: 20px;
+}
+
+body.task5 .content-block {
+  background-color: #e3f2fd;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+body.task5 .content-block img {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-bottom: 12px;
+  border-radius: 6px;
+}
+
+body.task5 .content-block p {
+  color: #333;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+body.task5 .right-section {
+  float: left;
+  width: 40%;
+  padding-left: 20px;
+}
+
+body.task5 .sidebar-block {
+  background-color: #fff3e0;
+  padding: 24px;
+  border-radius: 8px;
+  position: sticky;
+  top: 24px;
+}
+
+body.task5 .sidebar-block h3 {
+  color: #e65100;
+  margin-bottom: 12px;
+  font-size: 1.2rem;
+}
+
+body.task5 .sidebar-block p {
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 16px;
+  font-size: 0.95rem;
+}
+
+body.task5 .sidebar-block a {
+  display: inline-block;
+  color: #e65100;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 10px 16px;
+  background-color: #ffe0b2;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+body.task5 .sidebar-block a:hover {
+  background-color: #ffcc80;
+}
+
+body.task5 .clear {
+  clear: both;
+}
+
+/* ========== TASK 6 – Integrated Layout Mini WebPage (Task6_22i2679.html) ==========
+   Student Portal: Grid + Flexbox + positioning (badge), hover effects */
+body.task6 {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  color: #333;
+}
+
+body.task6 .page-grid {
+  display: grid;
+  min-height: 100vh;
+  grid-template-columns: 220px 1fr;
+  grid-template-rows: auto 1fr auto;
+  gap: 0;
+}
+
+body.task6 .header {
+  grid-column: 1 / -1;
+  background-color: #2c3e50;
+  color: #fff;
+  padding: 20px 24px;
+  text-align: center;
+}
+
+body.task6 .header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+body.task6 .sidebar {
+  background-color: #f5f5f5;
+  padding: 20px 16px;
+}
+
+body.task6 .main-content {
+  background-color: #fff;
+  padding: 24px;
+}
+
+body.task6 .footer {
+  grid-column: 1 / -1;
+  background-color: #2c3e50;
+  color: #fff;
+  padding: 16px 24px;
+  text-align: center;
+}
+
+body.task6 .footer p {
+  font-size: 0.9rem;
+}
+
+body.task6 .nav-list {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+body.task6 .nav-list a {
+  display: block;
+  background-color: #d0d0d0;
+  color: #555;
+  text-decoration: none;
+  padding: 14px 16px;
+  border-radius: 6px;
+  font-weight: 500;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+body.task6 .nav-list a:hover {
+  background-color: #b8b8b8;
+  color: #333;
+}
+
+body.task6 .nav-list a.active {
+  background-color: #a0a0a0;
+  color: #222;
+  font-weight: 600;
+}
+
+body.task6 .content-wrapper {
+  position: relative;
+  padding-top: 36px;
+}
+
+body.task6 .badge-new {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background-color: #e74c3c;
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+body.task6 .content-wrapper h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #222;
+  margin-bottom: 20px;
+}
+
+body.task6 .course-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: stretch;
+}
+
+body.task6 .card {
+  flex: 1 1 160px;
+  min-width: 140px;
+  max-width: 240px;
+  background-color: #e0f2f7;
+  padding: 24px 20px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 600;
+  color: #1a1a1a;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.task6 .card:hover {
+  background-color: #b3e5f0;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}

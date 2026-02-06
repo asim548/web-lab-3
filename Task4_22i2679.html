@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Positioning</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="task4">
+  <!-- Sticky navigation bar (Flexbox) -->
+  <nav class="navbar">
+    <div class="nav-brand">Task 4</div>
+    <ul class="nav-links">
+      <li><a href="#section1">Section 1</a></li>
+      <li><a href="#section2">Section 2</a></li>
+      <li><a href="#section3">Section 3</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-content">
+    <!-- Relative container with absolute element inside -->
+    <section id="section1" class="relative-container">
+      <span class="absolute-badge">New</span>
+      <h2>Relative Container</h2>
+      <p>This section has <code>position: relative</code>. The "New" label uses <code>position: absolute</code> with <code>top</code> and <code>right</code> to sit in the corner.</p>
+    </section>
+
+    <section id="section2" class="relative-container">
+      <span class="absolute-badge bottom-left">Featured</span>
+      <h2>Absolute Positioning</h2>
+      <p>Another relative container. The "Featured" badge is positioned with <code>bottom</code> and <code>left</code>.</p>
+    </section>
+
+    <section id="section3">
+      <h2>Scroll to see Sticky & Fixed</h2>
+      <p>Scroll down: the nav bar stays at the top (sticky). The "Back to top" button stays in view (fixed).</p>
+      <div class="scroll-spacer"></div>
+    </section>
+  </div>
+
+  <!-- Fixed element – remains visible while scrolling -->
+  <a href="#" class="fixed-button" aria-label="Back to top">↑ Top</a>
+</body>
+</html>

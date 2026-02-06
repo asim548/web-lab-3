@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Floats - Two Column Layout</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="task5">
+  <div class="page-wrapper">
+    <!-- Left section: 60% width, 3 div containers (image + text each) -->
+    <aside class="left-section">
+      <div class="content-block">
+        <img src="WhatsApp%20Image%202025-12-12%20at%203.58.55%20PM.jpg" alt="Asim Shehzad Gurmani">
+        <p>First block: my photo and text. Use margins and padding for spacing. Float creates a classic two-column layout.</p>
+      </div>
+      <div class="content-block">
+        <img src="WhatsApp%20Image%202025-12-12%20at%203.58.55%20PM.jpg" alt="Placeholder 2">
+        <p>Second block: each div has an image and descriptive text. Background colors help separate the sections.</p>
+      </div>
+      <div class="content-block">
+        <img src=  "WhatsApp Image 2025-12-12 at 3.58.55 PM.jpg" alt="Placeholder 3">
+        <p>Third block: clear is used after the floated columns to prevent layout breaking and contain the floats.</p>
+      </div>
+    </aside>
+
+    <!-- Right section: 40% width, 1 div (text + link to university) -->
+    <aside class="right-section">
+      <div class="sidebar-block">
+        <h3>University Resources</h3>
+        <p>Visit the university website for courses, admissions, and campus information.</p>
+        <a href="https://isb.nu.edu.pk/" target="_blank" rel="noopener">Fast Nuces Islmabad</a>
+      </div>
+    </aside>
+
+    <!-- Clear to prevent layout breaking -->
+    <div class="clear"></div>
+  </div>
+</body>
+</html>
